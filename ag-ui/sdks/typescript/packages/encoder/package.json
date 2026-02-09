@@ -1,0 +1,33 @@
+{
+  "name": "@ag-ui/encoder",
+  "author": "Markus Ecker <markus.ecker@gmail.com>",
+  "version": "0.0.44",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint \"src/**/*.ts*\"",
+    "clean": "rm -rf dist .turbo node_modules coverage",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "link:global": "pnpm link --global",
+    "unlink:global": "pnpm unlink --global"
+  },
+  "dependencies": {
+    "@ag-ui/core": "workspace:*",
+    "@ag-ui/proto": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitest/coverage-istanbul": "^4.0.18",
+    "tsup": "^8.0.2",
+    "typescript": "^5.8.2",
+    "vitest": "^4.0.18"
+  }
+}

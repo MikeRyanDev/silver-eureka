@@ -1,0 +1,83 @@
+{
+  "name": "@ag-ui/mastra",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist/**",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./copilotkit": {
+      "types": "./dist/copilotkit.d.ts",
+      "import": "./dist/copilotkit.mjs",
+      "require": "./dist/copilotkit.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "copilotkit": [
+        "dist/copilotkit.d.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist .turbo node_modules coverage",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "link:global": "pnpm link --global",
+    "unlink:global": "pnpm unlink --global"
+  },
+  "tsup": {
+    "entry": {
+      "index": "src/index.ts",
+      "copilotkit": "src/copilotkit.ts"
+    },
+    "dts": true,
+    "format": [
+      "cjs",
+      "esm"
+    ],
+    "splitting": false,
+    "sourcemap": true,
+    "clean": true
+  },
+  "dependencies": {
+    "@ai-sdk/ui-utils": "^1.1.19",
+    "rxjs": "7.8.1"
+  },
+  "peerDependencies": {
+    "@ag-ui/core": ">=0.0.44",
+    "@ag-ui/client": ">=0.0.44",
+    "@copilotkit/runtime": "^1.51.2",
+    "@mastra/client-js": ">=1.0.0-0 <2.0.0-0",
+    "@mastra/core": ">=1.0.0-0 <2.0.0-0"
+  },
+  "devDependencies": {
+    "@ag-ui/core": "workspace:*",
+    "@ag-ui/client": "workspace:*",
+    "@mastra/client-js": "^1.0.1",
+    "@mastra/core": "^1.0.4",
+    "@types/node": "^20.11.19",
+    "@vitest/coverage-istanbul": "^4.0.18",
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^4.0.18"
+  }
+}
